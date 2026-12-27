@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import { DRAWER_MENUS } from './menus/drawers';
 import { ICON_MENUS } from './menus/icons';
+import { VERTICAL_MENUS } from './menus/vertical';
 
 /** 実演の部品が受け取るもの */
 export type DemoProps = {
@@ -11,7 +12,7 @@ export type DemoProps = {
   preview: boolean;
 };
 
-export type CategoryId = 'icons' | 'drawers';
+export type CategoryId = 'icons' | 'drawers' | 'vertical';
 
 export type CategoryDef = {
   id: CategoryId;
@@ -53,12 +54,19 @@ export const CATEGORIES: readonly CategoryDef[] = [
     lead: '引き出しのように、画面の横から出てくるメニュー。ドロワー、オフキャンバスとも呼ぶ。',
     frame: 'phone',
   },
+  {
+    id: 'vertical',
+    name: '上下から出る',
+    lead: 'ヘッダーの下に開いたり、画面の下からせり上がったりするメニュー。',
+    frame: 'phone',
+  },
 ];
 
 /** 分類ごとのメニュー。増やすときは、src/menus/<分類>/ に足す */
 export const MENUS: Readonly<Record<CategoryId, readonly MenuDef[]>> = {
   icons: ICON_MENUS,
   drawers: DRAWER_MENUS,
+  vertical: VERTICAL_MENUS,
 };
 
 export type MenuEntry = { menu: MenuDef; category: CategoryDef };
