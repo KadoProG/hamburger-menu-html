@@ -3,6 +3,7 @@ import { DRAWER_MENUS } from './menus/drawers';
 import { FULLSCREEN_MENUS } from './menus/fullscreen';
 import { ICON_MENUS } from './menus/icons';
 import { NESTED_MENUS } from './menus/nested';
+import { RELATIVE_MENUS } from './menus/relatives';
 import { VERTICAL_MENUS } from './menus/vertical';
 
 /** 実演の部品が受け取るもの */
@@ -14,7 +15,7 @@ export type DemoProps = {
   preview: boolean;
 };
 
-export type CategoryId = 'icons' | 'drawers' | 'vertical' | 'fullscreen' | 'nested';
+export type CategoryId = 'icons' | 'drawers' | 'vertical' | 'fullscreen' | 'nested' | 'relatives';
 
 export type CategoryDef = {
   id: CategoryId;
@@ -74,6 +75,12 @@ export const CATEGORIES: readonly CategoryDef[] = [
     lead: '項目が多いとき、開いたメニューの中をどう整理するか。',
     frame: 'phone',
   },
+  {
+    id: 'relatives',
+    name: '仲間と代わりの形',
+    lead: 'ケバブやベントーなど三本線の仲間と、三本線に頼りきらないナビゲーション。',
+    frame: 'phone',
+  },
 ];
 
 /** 分類ごとのメニュー。増やすときは、src/menus/<分類>/ に足す */
@@ -83,6 +90,7 @@ export const MENUS: Readonly<Record<CategoryId, readonly MenuDef[]>> = {
   vertical: VERTICAL_MENUS,
   fullscreen: FULLSCREEN_MENUS,
   nested: NESTED_MENUS,
+  relatives: RELATIVE_MENUS,
 };
 
 export type MenuEntry = { menu: MenuDef; category: CategoryDef };

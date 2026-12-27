@@ -1,0 +1,447 @@
+/*
+ * 三本線の仲間と、代わりの形。ヘッダーや下のバーは使えるままにするので、幕より手前に出す
+ */
+.pop [data-part='bar'],
+.sheet [data-part='bar'],
+.prio [data-part='bar'] {
+  z-index: 8;
+}
+
+/* ---- 点や線で描くアイコン ---- */
+.dots {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75em;
+  height: 2.75em;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+.dots[aria-expanded='true'] {
+  background: #f1e4cb;
+}
+.dots span {
+  display: grid;
+  gap: 0.2em;
+}
+.dots i {
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.dots [data-shape='meatballs'] {
+  grid-auto-flow: column;
+}
+.dots [data-shape='bento'] {
+  grid-template-columns: repeat(3, auto);
+  gap: 0.17em;
+}
+/* ドネル。下ほど短い3本線 */
+.dots [data-shape='doner'] {
+  justify-items: center;
+  gap: 0.25em;
+  width: 1.4em;
+}
+.dots [data-shape='doner'] i {
+  width: 100%;
+  height: 0.1875em;
+  border-radius: 0.1em;
+}
+.dots [data-shape='doner'] i:nth-child(2) {
+  width: 64%;
+}
+.dots [data-shape='doner'] i:nth-child(3) {
+  width: 28%;
+}
+
+/* ---- 吹き出し（ケバブ、ベントー、「もっと」） ---- */
+.pop [data-part='panel'] {
+  inset: calc(var(--bar-h) - 0.3em) 0.5em auto auto;
+  width: 11em;
+  border-radius: 1em;
+  box-shadow:
+    0 0.6em 1.8em #0004,
+    0 0 0 0.0625em #0001;
+  transform-origin: 90% 0;
+  scale: 0.7;
+  opacity: 0;
+  --dur: 0.2s;
+}
+.pop[data-open] [data-part='panel'] {
+  scale: 1;
+  opacity: 1;
+}
+.pop [data-part='scrim'] {
+  background: none;
+}
+.pop [data-part='list'] a {
+  min-height: 2.5em;
+  font-weight: 500;
+}
+/* アプリの一覧 */
+.apps {
+  list-style: none;
+  margin: 0;
+  padding: 0.75em;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6em 0.3em;
+}
+.apps a {
+  display: grid;
+  justify-items: center;
+  gap: 0.25em;
+  font-size: 0.62em;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+.apps span {
+  display: grid;
+  place-items: center;
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 28%;
+  background: var(--c);
+  font-size: 1.9em;
+}
+.wide [data-part='panel'] {
+  width: 12.5em;
+}
+
+/* ---- 下から出るシート（ミートボール、ドネル、タブバーの「その他」） ---- */
+.sheet [data-part='panel'] {
+  inset: auto 0 var(--foot, 0em);
+  translate: 0 100%;
+  padding-bottom: 0.75em;
+  border-radius: 1.4em 1.4em 0 0;
+  box-shadow: 0 -0.5em 1.5em #0003;
+}
+.sheet[data-open] [data-part='panel'] {
+  translate: 0;
+}
+.sheet [data-part='list'] a {
+  font-weight: 500;
+}
+.danger {
+  color: #c2321c !important;
+}
+.cancel {
+  display: block;
+  width: calc(100% - 2em);
+  min-height: 2.75em;
+  margin: 0.25em 1em 0;
+  border-radius: 1.4em;
+  background: #f1e4cb;
+  font-weight: 700;
+}
+.title {
+  margin: 0;
+  padding: 1em 1.25em 0.25em;
+  font-size: 0.85em;
+  font-weight: 700;
+  color: #6f5a48;
+}
+/* 絞り込みの選択肢 */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  padding: 0.4em 1em 0.6em;
+}
+.chips button {
+  min-height: 2.4em;
+  padding: 0 0.9em;
+  border: 0.0625em solid #d8cbb3;
+  border-radius: 1.2em;
+  font-size: 0.85em;
+  font-weight: 700;
+}
+.chips button[aria-pressed='true'] {
+  background: #2b1a0e;
+  border-color: #2b1a0e;
+  color: #fff5e0;
+}
+.apply {
+  background: #d9432b;
+  color: #fff;
+}
+
+/* ---- タブバー ---- */
+.tabs {
+  --foot: 3.6em;
+}
+.tabs [data-part='content'] {
+  inset: var(--bar-h) 0 var(--foot);
+}
+.tabbar {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 9;
+  height: var(--foot);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #fff;
+  border-top: 0.0625em solid #efe6d6;
+}
+.tabbar a,
+.tabbar .more {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.1em;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  font-size: 1em;
+  color: #6f5a48;
+  text-decoration: none;
+}
+.tabbar a > span {
+  font-size: 1.3em;
+  line-height: 1.2;
+}
+.tabbar small {
+  font-size: 0.6em;
+  font-weight: 700;
+}
+.tabbar [aria-current='page'],
+.tabbar .more[aria-expanded='true'] {
+  color: #d9432b;
+}
+.tabbar .more {
+  --w: 1.2em;
+  --g: 0.36em;
+  --t: 0.16em;
+  gap: 0.36em;
+}
+
+/* ---- 浮かせたボタン（FAB） ---- */
+/* 土台の三本線のボタン（.burger）と同じ強さにならないよう、button を付けて上書きする */
+button.fab {
+  position: absolute;
+  right: 1em;
+  bottom: 1em;
+  z-index: 9;
+  width: 3.5em;
+  height: 3.5em;
+  border-radius: 50%;
+  background: #d9432b;
+  color: #fff;
+  box-shadow: 0 0.4em 1em #0005;
+}
+/* 浮かせたボタンは ＋ にして、開いたら回して × にする */
+.fab {
+  --speed: 0.3s;
+}
+.fab [data-bars] {
+  transition: rotate var(--speed);
+}
+.fab i:nth-child(1) {
+  translate: 0;
+}
+.fab i:nth-child(2) {
+  rotate: 90deg;
+}
+.fab[aria-expanded='true'] [data-bars] {
+  rotate: 135deg;
+}
+.radial [data-part='scrim'],
+.dial [data-part='scrim'] {
+  background: #fffaf0cc;
+}
+.radial [data-part='panel'],
+.dial [data-part='panel'] {
+  overflow: visible;
+  background: none;
+}
+.round {
+  display: grid;
+  place-items: center;
+  width: 2.9em;
+  height: 2.9em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.25em 0.8em #0004;
+  text-decoration: none;
+}
+.round span {
+  font-size: 1.4em;
+  line-height: 1;
+}
+
+/* 放射状。ボタンを中心に、4分の1の円の上へ並べる。角度は --i から決める */
+.radial [data-part='panel'] {
+  inset: auto 1em 1em auto;
+  width: 3.5em;
+  height: 3.5em;
+}
+.fan {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fan li {
+  --a: calc(var(--i) * 30deg);
+  position: absolute;
+  inset: 0.3em;
+  opacity: 0;
+  scale: 0.3;
+  transition:
+    translate 0.4s cubic-bezier(0.3, 1.4, 0.5, 1),
+    scale 0.3s,
+    opacity 0.2s;
+  transition-delay: calc((3 - var(--i)) * 0.03s);
+}
+.radial[data-open] .fan li {
+  translate: calc(cos(var(--a)) * -6.4em) calc(sin(var(--a)) * -6.4em);
+  opacity: 1;
+  scale: 1;
+  transition-delay: calc(var(--i) * 0.04s);
+}
+
+/* 縦に並ぶ。ボタンの上へ、名前の札と一緒に積み上げる */
+.dial [data-part='panel'] {
+  inset: auto 1.3em 5.2em auto;
+}
+.stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 0.6em;
+}
+.stack li {
+  opacity: 0;
+  translate: 0 1.2em;
+  scale: 0.8;
+  transform-origin: 100% 50%;
+  transition:
+    translate 0.3s var(--ease),
+    scale 0.3s var(--ease),
+    opacity 0.2s;
+}
+.dial[data-open] .stack li {
+  opacity: 1;
+  translate: 0;
+  scale: 1;
+  transition-delay: calc(var(--i) * 0.05s);
+}
+.stack a {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  color: inherit;
+  text-decoration: none;
+}
+.stack b {
+  padding: 0.25em 0.7em;
+  border-radius: 0.6em;
+  background: #2b1a0e;
+  color: #fff5e0;
+  font-size: 0.8em;
+}
+
+/* ---- 入りきらない分だけ隠す（Priority+） ---- */
+.prio [data-part='brand'],
+.rail [data-part='bar'] {
+  display: none;
+}
+.prio [data-part='bar'] {
+  justify-content: flex-start;
+  padding: 0 0.25em;
+}
+.inline {
+  display: flex;
+  align-items: center;
+  min-height: 2.75em;
+  padding: 0 0.6em;
+  font-size: 0.9em;
+  font-weight: 700;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+}
+.inline[aria-current='page'] {
+  color: #d9432b;
+}
+.moreText {
+  gap: 0.35em;
+  margin-left: auto;
+}
+.moreText::after {
+  content: '';
+  width: 0.4em;
+  height: 0.4em;
+  margin-top: -0.2em;
+  border: solid currentColor;
+  border-width: 0 0.14em 0.14em 0;
+  rotate: 45deg;
+  transition:
+    rotate 0.2s,
+    margin 0.2s;
+}
+.moreText[aria-expanded='true']::after {
+  rotate: -135deg;
+  margin-top: 0.2em;
+}
+
+/* ---- レール ---- */
+/* 細い帯を出しっぱなしにして、開くと名前の分だけ幅が広がる */
+.rail {
+  --rail: 3.4em;
+}
+.rail [data-part='content'] {
+  inset: 0 0 0 var(--rail);
+}
+.rail [data-part='panel'] {
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  visibility: visible;
+  background: #fbf3e2;
+  border-right: 0.0625em solid #efe6d6;
+  transition:
+    width var(--dur) var(--ease),
+    box-shadow var(--dur);
+}
+.rail[data-open] [data-part='panel'] {
+  width: 12em;
+  box-shadow: 0.5em 0 1.5em #0003;
+}
+.rail [data-part='scrim'] {
+  background: #1a0f0740;
+}
+.railList {
+  list-style: none;
+  margin: 0.25em 0 0;
+  padding: 0;
+}
+.railList a {
+  display: flex;
+  align-items: center;
+  height: 3em;
+  white-space: nowrap;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+.railList a > span {
+  flex: none;
+  width: 2.43em;
+  font-size: 1.4em;
+  text-align: center;
+}
+.railList b {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.rail[data-open] .railList b {
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+.railBurger {
+  margin: 0.375em 0 0 0.325em;
+}

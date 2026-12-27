@@ -19,6 +19,12 @@ type Props = DemoProps & {
   keepHeader?: boolean;
   /** メニューの中に閉じるボタンを置くか */
   closeButton?: boolean;
+  /** 三本線の代わりにヘッダーへ置くもの。メニューの id を受け取る。null なら何も置かない */
+  trigger?: ((controls: string) => ReactNode) | null;
+  /** 画面のいちばん手前に足すもの（下のタブバーや、浮かせたボタン）。メニューの id を受け取る */
+  extra?: (controls: string) => ReactNode;
+  /** 閉じていてもメニューを使えるままにするか。細い帯として出しっぱなしにする形で使う */
+  alwaysOn?: boolean;
   /** メニューの中身。省くと、項目の並びだけになる */
   children?: ReactNode;
   /** ページの本文。省くと、見本の本文になる */
@@ -40,6 +46,9 @@ export function SiteDemo({
   icon,
   keepHeader = false,
   closeButton = false,
+  trigger,
+  extra,
+  alwaysOn = false,
   children,
   page,
 }: Props) {
@@ -56,14 +65,18 @@ export function SiteDemo({
       <div data-part="page" inert={open && !keepHeader}>
         <header data-part="bar">
           <b data-part="brand">BUNS</b>
-          <Burger open={open} onToggle={onToggle} controls={id} variant={icon} />
+          {trigger === undefined ? (
+            <Burger open={open} onToggle={onToggle} controls={id} variant={icon} />
+          ) : (
+            trigger?.(id)
+          )}
         </header>
         <div data-part="content" inert={open}>
           {page ?? <MockPage />}
         </div>
       </div>
       <div data-part="scrim" onClick={onClose} />
-      <nav ref={panelRef} id={id} data-part="panel" aria-label="メニュー" inert={!open}>
+      <nav ref={panelRef} id={id} data-part="panel" aria-label="メニュー" inert={!open && !alwaysOn}>
         {closeButton && (
           <button type="button" data-part="close" aria-label="メニューを閉じる" onClick={onClose}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -73,6 +86,7 @@ export function SiteDemo({
         )}
         {children ?? <NavList onPick={onClose} />}
       </nav>
+      {extra?.(id)}
     </div>
   );
 }
