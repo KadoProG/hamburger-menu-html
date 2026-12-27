@@ -17,11 +17,21 @@ export function Detail({ index }: Props) {
   const [open, setOpen] = useState(false);
   const demoRef = useRef<HTMLDivElement>(null);
 
+  // 閉じた直後は、開くボタンのあるページがまだ inert で、フォーカスを受け取れない。
+  // そこで印だけ付けておき、閉じた状態が画面に反映されてから戻す
+  const refocus = useRef(false);
+
   /** 閉じて、開くボタンへフォーカスを戻す */
   const close = useCallback(() => {
+    refocus.current = true;
     setOpen(false);
-    demoRef.current?.querySelector<HTMLElement>('[data-menu-trigger]')?.focus();
   }, []);
+
+  useEffect(() => {
+    if (open || !refocus.current) return;
+    refocus.current = false;
+    demoRef.current?.querySelector<HTMLElement>('[data-menu-trigger]')?.focus();
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
