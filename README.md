@@ -2,6 +2,10 @@
 
 いろいろなハンバーガーメニューを、動かしながら見比べられるページ。Vite + React + TypeScript。
 
+公開先: <https://kadoprog.github.io/hamburger-menu-html/>
+
+main に入ると、GitHub Actions（`.github/workflows/pages.yml`）が lint・ビルドをして GitHub Pages に公開する。
+
 ```sh
 npm install
 npm run dev      # 開発サーバー
