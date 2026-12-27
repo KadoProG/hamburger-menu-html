@@ -60,7 +60,7 @@ export const VERTICAL_MENUS: readonly MenuDef[] = [
     alias: 'Bottom sheet',
     summary: '画面の下から、角の丸いシートが上がってくる。',
     how: '画面の下に付けたメニューを translate: 0 100% で隠しておく。上の角を丸め、つまみを付けると、下へ払って閉じられることが伝わる。',
-    seen: 'iOS・Android のアプリで広く使われる。Material Design の Bottom sheet、地図アプリや共有メニューなど。',
+    seen: 'iOS・Android のアプリで広く使われる。Material Design の Bottom sheet、Bootstrap の Offcanvas（bottom）。NN/g は Google Maps や Apple Podcasts を例に挙げている。',
     good: ['項目が親指のすぐ近くに出る。大きなスマホでも片手で届く'],
     care: [
       '三本線が上にあると、押した場所と出てくる場所が離れる。下のバーと組み合わせたい',

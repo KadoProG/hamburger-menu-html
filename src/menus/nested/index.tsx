@@ -22,7 +22,10 @@ export const NESTED_MENUS: readonly MenuDef[] = [
     summary: '見出しを押すと、その下に2段目の項目が開く。',
     how: '見出しをボタンにして aria-expanded を付ける。2段目は高さが分からないので、grid-template-rows を 0fr から 1fr へ動かして開閉する。',
     seen: '企業サイト、大学、自治体など、ページの多いサイトのスマホ表示の定番。',
-    good: ['全体の構成を保ったまま、必要なところだけ開ける', '2段までなら、いちばん迷いにくい'],
+    good: [
+      '全体の構成を保ったまま、必要なところだけ開ける',
+      '2段までなら、いちばん迷いにくい。NN/g は、2段目の項目が6個より少ないときに向くとしている',
+    ],
     care: [
       '見出し自体もページを持つなら、見出しのリンクと開閉のボタンを分ける',
       '3段以上に深くすると、字下げで読みにくくなる',
@@ -35,10 +38,11 @@ export const NESTED_MENUS: readonly MenuDef[] = [
     alias: 'Drill-down / Multi-level push',
     summary: '項目を押すと、次の階層が横から入ってくる。',
     how: '1段目と2段目を横に並べ、まとめて translate: -100% でずらす。2段目のいちばん上に、いまの見出しを兼ねた「戻る」を置く。',
-    seen: 'Amazon などの EC サイト、iOS の設定アプリ。階層の深いサイトで使われる。Codrops の Multi-Level Push Menu が有名。',
+    seen: '階層の深い EC サイトなど。Codrops の Multi-Level Menu（2015年）がこの形で、Multi-Level Push Menu（2013年）は親の階層を端に少し残す。',
     good: ['何段あっても、1画面には1階層だけなので読みやすい', '項目の多い EC サイトに向く'],
     care: [
       '全体が見渡せない。いまどの階層にいるかを、見出しで示す',
+      'メニューの中の「戻る」は、ブラウザの「戻る」と取り違えられやすい。NN/g は、1〜2段の浅い階層のほかでは勧めていない',
       '階層を移ったら、フォーカスも新しい一覧の先頭へ移す',
     ],
     Demo: demo(({ onClose, preview }) => <DrillNav onPick={onClose} preview={preview} />),
