@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { DRAWER_MENUS } from './menus/drawers';
+import { FULLSCREEN_MENUS } from './menus/fullscreen';
 import { ICON_MENUS } from './menus/icons';
 import { VERTICAL_MENUS } from './menus/vertical';
 
@@ -12,7 +13,7 @@ export type DemoProps = {
   preview: boolean;
 };
 
-export type CategoryId = 'icons' | 'drawers' | 'vertical';
+export type CategoryId = 'icons' | 'drawers' | 'vertical' | 'fullscreen';
 
 export type CategoryDef = {
   id: CategoryId;
@@ -60,6 +61,12 @@ export const CATEGORIES: readonly CategoryDef[] = [
     lead: 'ヘッダーの下に開いたり、画面の下からせり上がったりするメニュー。',
     frame: 'phone',
   },
+  {
+    id: 'fullscreen',
+    name: '全画面',
+    lead: '画面全体を覆うメニュー。項目を大きく見せられ、出し方で印象が変わる。',
+    frame: 'phone',
+  },
 ];
 
 /** 分類ごとのメニュー。増やすときは、src/menus/<分類>/ に足す */
@@ -67,6 +74,7 @@ export const MENUS: Readonly<Record<CategoryId, readonly MenuDef[]>> = {
   icons: ICON_MENUS,
   drawers: DRAWER_MENUS,
   vertical: VERTICAL_MENUS,
+  fullscreen: FULLSCREEN_MENUS,
 };
 
 export type MenuEntry = { menu: MenuDef; category: CategoryDef };
