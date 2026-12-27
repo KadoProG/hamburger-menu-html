@@ -1,0 +1,32 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.title {
+  margin: 0;
+  font-size: clamp(18px, 3vw, 24px);
+  line-height: 1.2;
+}
+/* 一覧へ戻るリンク。指で押しやすい高さを確保する */
+.back {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  margin-left: -8px;
+  padding-right: 6px;
+  border-radius: 22px;
+  text-decoration: none;
+}
+.back svg {
+  flex: none;
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

@@ -1,0 +1,65 @@
+/*
+ * 寸法は em。1em は枠の幅の 1/20 で、枠の大きさに合わせて伸び縮みする。
+ * 3本とも中央に重ねて置き、上下の線だけ translate でずらしている。
+ * :where() で詳細度を下げ、分類ごとの CSS から上書きしやすくしている
+ */
+.burger {
+  --w: 1.5em; /* 線の長さ */
+  --t: 0.1875em; /* 線の太さ */
+  --g: 0.46875em; /* 線と線の間隔（中心から中心） */
+  --speed: 0.3s;
+  position: relative;
+  flex: none;
+  width: 2.75em;
+  height: 2.75em;
+  display: grid;
+  place-items: center;
+  border-radius: 0.5em;
+}
+:where(.burger) [data-bars] {
+  position: relative;
+  display: block;
+  width: var(--w);
+  height: calc(var(--g) * 2 + var(--t));
+}
+:where(.burger) i {
+  position: absolute;
+  left: 0;
+  top: calc(50% - var(--t) / 2);
+  width: 100%;
+  height: var(--t);
+  border-radius: var(--t);
+  background: currentColor;
+  transition:
+    translate var(--speed),
+    rotate var(--speed),
+    scale var(--speed),
+    opacity var(--speed);
+}
+:where(.burger) i:nth-child(1) {
+  translate: 0 calc(var(--g) * -1);
+}
+:where(.burger) i:nth-child(3) {
+  translate: 0 var(--g);
+}
+
+/* 基本の動き。上下の線が中央に寄りながら回って ×、真ん中は消える */
+.cross[aria-expanded='true'] i:nth-child(1) {
+  translate: 0;
+  rotate: 45deg;
+}
+.cross[aria-expanded='true'] i:nth-child(2) {
+  opacity: 0;
+}
+.cross[aria-expanded='true'] i:nth-child(3) {
+  translate: 0;
+  rotate: -45deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burger,
+  .burger * {
+    transition-duration: 0.01s !important;
+    animation-duration: 0.01s !important;
+  }
+}

@@ -1,0 +1,28 @@
+.frame {
+  container-type: inline-size;
+  width: 100%;
+}
+.body {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 5cqi;
+  line-height: 1.5;
+}
+/* スマホの画面。中の見本サイトは、端末の設定によらず明るい配色で作る */
+.phone .body {
+  color-scheme: light;
+  aspect-ratio: 20 / 39;
+  border: 0.45em solid light-dark(#2a211a, #080706);
+  border-radius: 2.3em;
+  background: #fff;
+  color: #2b1a0e;
+  font-weight: 500;
+}
+/* アイコンを置く台 */
+.stage .body {
+  aspect-ratio: 4 / 3;
+  border-radius: 1.2em;
+  background: var(--stage, var(--cheese));
+  color: var(--stage-ink, #2b1a0e);
+}

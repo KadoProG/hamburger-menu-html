@@ -1,0 +1,61 @@
+import type { ComponentType } from 'react';
+import { ICON_MENUS } from './menus/icons';
+
+/** 実演の部品が受け取るもの */
+export type DemoProps = {
+  open: boolean;
+  onToggle: () => void;
+  onClose: () => void;
+  /** 一覧の小さなプレビューか。操作はできず、外から開閉される */
+  preview: boolean;
+};
+
+export type CategoryId = 'icons';
+
+export type CategoryDef = {
+  id: CategoryId;
+  name: string;
+  lead: string;
+  /** 実演の枠。phone はスマホの画面、stage はアイコンだけを大きく置く台 */
+  frame: 'phone' | 'stage';
+};
+
+export type MenuDef = {
+  /** URL にも使う */
+  id: string;
+  name: string;
+  /** 英語などでの呼び名 */
+  alias?: string;
+  /** 一覧に出す、ひとことの説明 */
+  summary: string;
+  /** どう動くか、どう作るか */
+  how: string;
+  /** よく見かける場所 */
+  seen: string;
+  /** 向いている場面 */
+  good: readonly string[];
+  /** 気をつけること */
+  care: readonly string[];
+  Demo: ComponentType<DemoProps>;
+};
+
+export const CATEGORIES: readonly CategoryDef[] = [
+  {
+    id: 'icons',
+    name: 'アイコンの動き',
+    lead: '三本線が、開いたときにどう形を変えるか。',
+    frame: 'stage',
+  },
+];
+
+/** 分類ごとのメニュー。増やすときは、src/menus/<分類>/ に足す */
+export const MENUS: Readonly<Record<CategoryId, readonly MenuDef[]>> = {
+  icons: ICON_MENUS,
+};
+
+export type MenuEntry = { menu: MenuDef; category: CategoryDef };
+
+/** 一覧に並ぶ順の、すべてのメニュー */
+export const ENTRIES: readonly MenuEntry[] = CATEGORIES.flatMap((category) =>
+  MENUS[category.id].map((menu) => ({ menu, category })),
+);

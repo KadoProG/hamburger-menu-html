@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light dark;
+  /* ページ全体の色。バンズ・パティ・レタス・トマト・チーズから取っている */
+  --paper: light-dark(#f7ecd4, #1b1611);
+  --card: light-dark(#fffaf0, #26201a);
+  --ink: light-dark(#2b1a0e, #f4e9d4);
+  --sub: light-dark(#6f5a48, #b9a892);
+  --line: light-dark(#e2d2b3, #3a3128);
+  --bun: light-dark(#d98a2b, #e0a04a);
+  --cheese: light-dark(#f2b84b, #c98f1e);
+  --lettuce: light-dark(#4f9a2e, #7cc257);
+  --tomato: light-dark(#d9432b, #f0705a);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 16px/1.7 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--tomato);
+  outline-offset: 3px;
+}
+/* 見出し用の太い書体 */
+.display {
+  font-family: 'Dela Gothic One', sans-serif;
+  font-weight: 400;
+}
