@@ -13,12 +13,12 @@ export const ORIGIN =
 export const GUIDE: readonly GuidePoint[] = [
   {
     title: '隠すと、使われにくくなる',
-    body: 'NN/g の調査（2016年）では、ナビゲーションを隠すと使われる割合が下がった。パソコンでは隠したもの 27%・見せたもの 48%、スマホでは隠したもの 57%・一部を見せたもの 86%。主な行き先が4つ以下なら、隠さずに見せる。',
+    body: 'NN/g の調査（2016年）では、ナビゲーションを隠すと使われる割合が下がった。パソコンでは隠したもの 27%・見せたもの 48%、スマホでは隠したもの 57%・一部を見せたもの 86%。隠すと、用事を済ませるまでの時間もパソコンで 39% 以上、スマホで 15% 延びた。主な行き先が4つ以下なら、隠さずに見せる。',
     source: ['NN/g: Hamburger Menus and Hidden Navigation Hurt UX Metrics', 'https://www.nngroup.com/articles/hamburger-menus/'],
   },
   {
     title: 'いつもの形を、いつもの場所に',
-    body: '三本線はいまでは概ね通じるが、枠で囲んだり飾りを足したりすると別のものに見られやすい。ふつうの3本線を画面の上の角に置き、「メニュー」の文字を添えると確実になる。',
+    body: '三本線はいまでは概ね通じるが、枠で囲んだり飾りを足したりすると別のものに見られやすい。ふつうの3本線を画面の上の角に置き、「メニュー」の文字を添えると確実になる。デジタル庁のデザインシステムも、アイコンだけにせず文字を添えるよう求めている。',
     source: [
       'NN/g: Hamburger Menu Icon Recognizability',
       'https://www.nngroup.com/articles/hamburger-menu-icon-recognizability/',
@@ -60,6 +60,16 @@ export const GUIDE: readonly GuidePoint[] = [
       'MDN: prefers-reduced-motion',
       'https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion',
     ],
+  },
+  {
+    title: '閉じている間は、メニューにフォーカスを入れない',
+    body: '画面の外へ動かしただけのメニューには、Tab キーでフォーカスが入ってしまう。閉じている間は inert や hidden を付けるか、visibility を切り替える。開いている間は、後ろのページのほうに inert を付ける。見た目では分からないので、後ろを暗くするなどして示す。',
+    source: ['MDN: inert', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert'],
+  },
+  {
+    title: '後ろのページが一緒に動かないようにする',
+    body: 'メニューを送りきったあと、後ろのページまで動いてしまうことがある。body の overflow: hidden だけでは iOS の Safari で止まりきらないので、overscroll-behavior も合わせて使う。',
+    source: ['ICS MEDIA: モーダルと後ろのページのスクロールを扱った記事', 'https://ics.media/entry/220620/'],
   },
   {
     title: 'アイコンは文字ではなく、要素か SVG で描く',
