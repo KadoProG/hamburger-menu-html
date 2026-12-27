@@ -1,0 +1,266 @@
+/* 階層や中身のあるメニュー。どれも、右から出る幅いっぱいの引き出しに入れている */
+.sheet [data-part='panel'] {
+  inset: 0;
+  translate: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.sheet[data-open] [data-part='panel'] {
+  translate: 0;
+}
+.sheet [data-part='list'] {
+  padding: 0;
+}
+.sheet [data-part='list'] a,
+.sheet [data-part='list'] button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 3em;
+  padding: 0 1.25em;
+  font-weight: 700;
+  text-align: left;
+}
+.sheet [data-part='list'] > li {
+  border-top: 0.0625em solid #efe6d6;
+}
+
+/* ---- アコーディオン ---- */
+/* ＋ の印。開くと縦線が寝て − になる */
+.sign {
+  position: relative;
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+}
+.sign::before,
+.sign::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 0.075em) 0 auto;
+  height: 0.15em;
+  border-radius: 0.1em;
+  background: currentColor;
+  transition: rotate 0.3s;
+}
+.sign::after {
+  rotate: 90deg;
+}
+[aria-expanded='true'] > .sign::after {
+  rotate: 0deg;
+}
+/* 高さの分からない中身を、grid の行の 0fr → 1fr で開閉する */
+.sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  background: #fbf3e2;
+  transition: grid-template-rows 0.3s var(--ease);
+}
+[aria-expanded='true'] + .sub {
+  grid-template-rows: 1fr;
+}
+.sub > ul {
+  overflow: hidden;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sheet .sub a {
+  min-height: 2.5em;
+  padding-left: 2.25em;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+/* ---- ドリルダウン ---- */
+/* 1段目と2段目を横に並べ、まとめて左へずらす */
+.track {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 100% 100%;
+  align-items: start;
+  transition: translate 0.35s var(--ease);
+}
+.track[data-deep] {
+  translate: -100%;
+}
+.chevron {
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  border: solid currentColor;
+  border-width: 0.15em 0.15em 0 0;
+  rotate: 45deg;
+}
+.sheet .back {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  width: 100%;
+  min-height: 3em;
+  padding: 0 1.25em;
+  background: #fbf3e2;
+  font-weight: 700;
+  color: #d9432b;
+}
+.back .chevron {
+  rotate: -135deg;
+}
+/* 一覧のプレビューでは、開いたあと2段目まで進んで戻るところを見せる */
+[data-open] .track[data-preview] {
+  animation: peek 1.5s 0.5s both;
+}
+@keyframes peek {
+  0%,
+  100% {
+    translate: 0;
+  }
+  30%,
+  75% {
+    translate: -100%;
+  }
+}
+
+/* ---- 2列（分類と項目） ---- */
+.panes {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+  border-top: 0.0625em solid #efe6d6;
+}
+.tabs {
+  display: grid;
+  align-content: start;
+  background: #f6ecd9;
+}
+.tabs button {
+  min-height: 3.2em;
+  padding: 0 0.75em;
+  font-size: 0.85em;
+  font-weight: 700;
+  text-align: left;
+  border-left: 0.25em solid transparent;
+}
+.tabs button[aria-selected='true'] {
+  background: #fff;
+  border-left-color: #d9432b;
+  color: #d9432b;
+}
+.panes [data-part='list'] > li:first-child {
+  border-top: 0;
+}
+.panes [data-part='list'] a {
+  font-weight: 500;
+}
+
+/* ---- 全部入り ---- */
+.search {
+  display: block;
+  width: calc(100% - 2em);
+  height: 2.6em;
+  margin: 0 1em 0.9em;
+  padding: 0 1em;
+  border: 0.0625em solid #d8cbb3;
+  border-radius: 1.3em;
+  background: #fbf3e2;
+  font: inherit;
+  color: inherit;
+}
+.cta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6em;
+  padding: 1em;
+  border-top: 0.0625em solid #efe6d6;
+}
+.cta a {
+  display: grid;
+  place-items: center;
+  min-height: 2.75em;
+  border: 0.125em solid #2b1a0e;
+  border-radius: 1.4em;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+.cta a:first-child {
+  background: #d9432b;
+  border-color: #d9432b;
+  color: #fff;
+}
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 0.75em 1em;
+  background: #f6ecd9;
+  font-size: 0.85em;
+}
+.lang {
+  display: flex;
+  gap: 0.25em;
+}
+.lang button {
+  min-width: 2.75em;
+  min-height: 2.75em;
+  padding: 0 0.5em;
+  border-radius: 0.5em;
+  font-weight: 700;
+}
+.lang button[aria-pressed='true'] {
+  background: #2b1a0e;
+  color: #fff5e0;
+}
+.sns {
+  display: flex;
+  gap: 0.5em;
+}
+.sns i {
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 50%;
+  background: #d8cbb3;
+}
+
+/* ---- アイコンのグリッド ---- */
+.tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0.5em 0.75em 1em;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5em;
+}
+.tiles a {
+  display: grid;
+  justify-items: center;
+  gap: 0.3em;
+  padding: 0.7em 0.2em;
+  border-radius: 0.9em;
+  background: #fbf3e2;
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+}
+.tiles span {
+  font-size: 2.1em;
+  line-height: 1.1;
+}
+.tiles li {
+  opacity: 0;
+  scale: 0.8;
+  transition:
+    opacity 0.25s,
+    scale 0.3s var(--ease);
+}
+[data-open] .tiles li {
+  opacity: 1;
+  scale: 1;
+  transition-delay: calc(0.15s + var(--i) * 0.03s);
+}
