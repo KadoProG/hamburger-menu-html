@@ -193,3 +193,150 @@
 .float [data-part='scrim'] {
   background: #1a0f0766;
 }
+
+/* 下に敷く形では、幕をページの見えている所だけに敷く。メニューの項目を覆わない */
+.reveal [data-part='scrim'],
+.door [data-part='scrim'],
+.along [data-part='scrim'],
+.hinge [data-part='scrim'],
+.fall [data-part='scrim'] {
+  left: var(--w);
+}
+.scale [data-part='scrim'] {
+  left: 56%;
+}
+
+/* ここから下は、ページが横へずれて、下に敷いたメニューが動きながら現れる形 */
+.along,
+.hinge,
+.fall,
+.tilt {
+  --w: 78%;
+  --panel-bg: #2b1a0e;
+  background: #2b1a0e;
+}
+.along [data-part='panel'],
+.hinge [data-part='panel'],
+.fall [data-part='panel'] {
+  inset: 0 auto 0 0;
+  z-index: 0;
+  width: var(--w);
+  color: #fff5e0;
+}
+.along [data-part='page'],
+.hinge [data-part='page'],
+.fall [data-part='page'],
+.tilt [data-part='page'] {
+  z-index: 1;
+}
+.along [data-part='scrim'],
+.hinge [data-part='scrim'],
+.fall [data-part='scrim'],
+.tilt [data-part='scrim'] {
+  background: none;
+}
+.along[data-open] [data-part='page'],
+.hinge[data-open] [data-part='page'],
+.fall[data-open] [data-part='page'] {
+  translate: var(--w);
+  box-shadow: -0.5em 0 1.5em #0006;
+}
+.along [data-part='list'],
+.hinge [data-part='list'],
+.fall [data-part='list'] {
+  padding-top: 1.25em;
+}
+
+/* 遅れてついてくる。メニューはページの半分の速さで動く */
+.along [data-part='panel'] {
+  translate: -50%;
+}
+.along[data-open] [data-part='panel'] {
+  translate: 0;
+}
+
+/* 起き上がる。メニューの右端を軸に、寝ていた板が起きる */
+.hinge {
+  perspective: 50em;
+}
+.hinge [data-part='panel'] {
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
+  transition:
+    transform var(--dur) var(--ease),
+    visibility 0s var(--dur);
+}
+.hinge[data-open] [data-part='panel'] {
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* 上から落ちる。ページは横へ、メニューは縦に動く */
+.fall [data-part='panel'] {
+  translate: 0 -100%;
+}
+.fall[data-open] [data-part='panel'] {
+  translate: 0;
+}
+
+/* 斜め奥へ倒す。ページ全体が左奥へ倒れ、空いた右側に項目が順に出る */
+.tilt {
+  --w: 50%;
+  --dur: 0.45s;
+  perspective: 50em;
+}
+.tilt[data-open] [data-part='page'] {
+  transform: translateX(-38%) rotateY(45deg) translateZ(-2em);
+  box-shadow: 0 1em 3em #000a;
+}
+.tilt [data-part='panel'] {
+  inset: 0 0 0 auto;
+  z-index: 0;
+  width: var(--w);
+  display: grid;
+  align-content: center;
+  background: none;
+  color: #fff5e0;
+}
+.tilt [data-part='scrim'] {
+  right: var(--w);
+}
+.tilt [data-part='list'] li {
+  translate: 3em;
+  opacity: 0;
+  transition:
+    translate var(--dur) var(--ease),
+    opacity var(--dur);
+}
+.tilt[data-open] [data-part='list'] li {
+  translate: 0;
+  opacity: 1;
+  transition-delay: calc(0.1s + var(--i) * 0.04s);
+}
+
+/* 本文を縮めて並べる。重ならず、ページの幅のほうが狭くなる */
+.persist {
+  --w: 52%;
+}
+.persist [data-part='page'] {
+  transition: left var(--dur) var(--ease);
+}
+.persist[data-open] [data-part='page'] {
+  left: var(--w);
+}
+.persist [data-part='panel'] {
+  inset: 0 auto 0 0;
+  width: var(--w);
+  translate: -100%;
+  background: #fbf3e2;
+  border-right: 0.0625em solid #efe6d6;
+}
+.persist[data-open] [data-part='panel'] {
+  translate: 0;
+}
+.persist [data-part='scrim'] {
+  display: none;
+}
+.persist [data-part='list'] {
+  padding-top: 1.25em;
+}

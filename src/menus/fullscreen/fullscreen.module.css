@@ -91,11 +91,13 @@
   translate: 0;
 }
 .curtain [data-part='list'],
+.split [data-part='list'],
 .blinds [data-part='list'] {
   opacity: 0;
   transition: opacity 0.2s;
 }
 .curtain[data-open] [data-part='list'],
+.split[data-open] [data-part='list'],
 .blinds[data-open] [data-part='list'] {
   opacity: 1;
   transition-delay: 0.35s;
@@ -264,4 +266,54 @@
 }
 .rise[data-open] [data-part='panel'] {
   translate: 0;
+}
+
+/* 上下から合わさる。左半分は上から、右半分は下から入ってくる */
+.split {
+  --dur: 0.5s;
+}
+.split [data-part='panel'] {
+  background: none;
+}
+.split [data-part='panel']::before,
+.split [data-part='panel']::after {
+  content: '';
+  position: absolute;
+  inset: 0 50% 0 0;
+  z-index: -1;
+  background: #2b1a0e;
+  translate: 0 -101%;
+  transition: translate var(--dur) cubic-bezier(0.7, 0, 0.2, 1);
+}
+.split [data-part='panel']::after {
+  inset: 0 0 0 49.9%;
+  background: #3a2413;
+  translate: 0 101%;
+}
+.split[data-open] [data-part='panel']::before,
+.split[data-open] [data-part='panel']::after {
+  translate: 0;
+}
+
+/* 奥から起き上がる。地はフェードし、項目の並びが奥へ倒れた形から起きる */
+.stand {
+  --dur: 0.5s;
+}
+.stand [data-part='panel'] {
+  opacity: 0;
+  perspective: 60em;
+}
+.stand[data-open] [data-part='panel'] {
+  opacity: 1;
+}
+.stand [data-part='list'] {
+  opacity: 0.4;
+  transform: translateY(-25%) rotateX(35deg);
+  transition:
+    transform var(--dur) var(--ease),
+    opacity var(--dur);
+}
+.stand[data-open] [data-part='list'] {
+  opacity: 1;
+  transform: none;
 }
