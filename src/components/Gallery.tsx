@@ -1,4 +1,5 @@
 import { CATEGORIES, ENTRIES } from '../catalog';
+import { GUIDE, ORIGIN } from '../guide';
 import { setAutoplay, useAutoplay } from '../lib/autoplay';
 import { follow } from '../lib/link';
 import { pathFor } from '../lib/router';
@@ -20,12 +21,14 @@ export function Gallery() {
         いろいろなハンバーガーメニューを、動かしながら見比べられる図鑑です。全{ENTRIES.length}種類。
         気になるものを選ぶと、自分で開け閉めできます。
       </p>
+      <p className={styles.origin}>{ORIGIN}</p>
       <nav className={styles.toc} aria-label="分類">
         {CATEGORIES.map((category) => (
           <a key={category.id} href={`#${category.id}`}>
             {category.name}
           </a>
         ))}
+        <a href="#guide">作るときの要点</a>
       </nav>
       <main>
         {CATEGORIES.map((category) => (
@@ -52,6 +55,21 @@ export function Gallery() {
             </ul>
           </section>
         ))}
+        <section id="guide" className={styles.section}>
+          <h2 className={`display ${styles.heading}`}>作るときの要点</h2>
+          <p className={styles.sectionLead}>どの形を選んでも変わらない、使いやすさの土台。</p>
+          <ol className={styles.guide}>
+            {GUIDE.map((point) => (
+              <li key={point.title}>
+                <b>{point.title}</b>
+                <p>{point.body}</p>
+                <a href={point.source[1]} target="_blank" rel="noreferrer">
+                  {point.source[0]}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
       </main>
     </div>
   );
