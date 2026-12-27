@@ -20,6 +20,12 @@
   margin: 12px 0 16px;
   max-width: 44em;
 }
+.origin {
+  margin: 0 0 16px;
+  max-width: 44em;
+  font-size: 14px;
+  color: var(--sub);
+}
 .toc {
   display: flex;
   flex-wrap: wrap;
@@ -101,6 +107,50 @@
   font-size: 13px;
   line-height: 1.5;
   color: var(--sub);
+}
+/* 作るときの要点。番号つきのカードを並べる */
+.guide {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  counter-reset: point;
+}
+.guide li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  counter-increment: point;
+}
+.guide b {
+  line-height: 1.5;
+}
+.guide b::before {
+  content: counter(point);
+  display: inline-grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background: var(--cheese);
+  color: #2b1a0e;
+  font-size: 0.85em;
+}
+.guide p {
+  margin: 0;
+  font-size: 14px;
+}
+.guide a {
+  font-size: 13px;
+  color: var(--sub);
+  overflow-wrap: anywhere;
 }
 @media (max-width: 480px) {
   .grid.phone,
