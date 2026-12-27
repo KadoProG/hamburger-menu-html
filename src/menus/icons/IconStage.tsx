@@ -5,17 +5,18 @@ import styles from './IconStage.module.css';
 
 type Options = {
   bars?: number;
-  /** 線に添える中身。開閉の状態を受け取る */
-  extra?: (open: boolean) => ReactNode;
+  named?: boolean;
+  /** 線に添える中身 */
+  extra?: ReactNode;
 };
 
 /** アイコンだけを台の中央に大きく置く実演を作る */
-export function iconDemo(variant?: string, { bars, extra }: Options = {}) {
+export function iconDemo(variant?: string, { bars, named, extra }: Options = {}) {
   return function IconDemo({ open, onToggle }: DemoProps) {
     return (
       <div className={styles.stage}>
-        <Burger open={open} onToggle={onToggle} variant={variant} bars={bars} className={styles.big}>
-          {extra?.(open)}
+        <Burger open={open} onToggle={onToggle} variant={variant} bars={bars} named={named} className={styles.big}>
+          {extra}
         </Burger>
       </div>
     );
