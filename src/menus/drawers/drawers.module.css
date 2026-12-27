@@ -1,0 +1,195 @@
+/* 横から出るメニュー。--w が引き出しの幅 */
+.left,
+.right,
+.push,
+.reveal,
+.scale,
+.door,
+.bounce,
+.float {
+  --w: 78%;
+}
+
+/* 左から重なる */
+.left [data-part='panel'] {
+  inset: 0 auto 0 0;
+  width: var(--w);
+  translate: -100%;
+  box-shadow: 0.5em 0 1.5em #0003;
+}
+.left[data-open] [data-part='panel'] {
+  translate: 0;
+}
+
+/* 右から重なる */
+.right [data-part='panel'] {
+  inset: 0 0 0 auto;
+  width: var(--w);
+  translate: 100%;
+  box-shadow: -0.5em 0 1.5em #0003;
+}
+.right[data-open] [data-part='panel'] {
+  translate: 0;
+}
+
+/* 押し出す。メニューと同じだけ、ページも横へ動く */
+.push [data-part='panel'] {
+  inset: 0 auto 0 0;
+  width: var(--w);
+  translate: -100%;
+  background: #fbf3e2;
+}
+.push[data-open] [data-part='panel'] {
+  translate: 0;
+}
+.push[data-open] [data-part='page'] {
+  translate: var(--w);
+}
+.push [data-part='scrim'] {
+  background: #1a0f0740;
+}
+
+/* ヘッダーの高さまで下げずに並べる形では、上を少し空ける */
+.push [data-part='list'],
+.reveal [data-part='list'] {
+  padding-top: 1.25em;
+}
+
+/* 下から現れる。メニューは動かず、上に乗ったページだけが横へずれる */
+.reveal,
+.scale,
+.door {
+  --panel-bg: #2b1a0e;
+  background: #2b1a0e;
+}
+.reveal [data-part='panel'],
+.scale [data-part='panel'],
+.door [data-part='panel'] {
+  inset: 0 auto 0 0;
+  z-index: 0;
+  width: var(--w);
+  color: #fff5e0;
+}
+.reveal [data-part='page'],
+.scale [data-part='page'],
+.door [data-part='page'] {
+  z-index: 1;
+}
+.reveal [data-part='scrim'],
+.scale [data-part='scrim'],
+.door [data-part='scrim'] {
+  background: none;
+}
+.reveal[data-open] [data-part='page'] {
+  translate: var(--w);
+  box-shadow: -0.5em 0 1.5em #0006;
+}
+.reveal [data-part='list'] {
+  opacity: 0.4;
+  scale: 0.94;
+  transition:
+    opacity var(--dur),
+    scale var(--dur) var(--ease);
+}
+.reveal[data-open] [data-part='list'] {
+  opacity: 1;
+  scale: 1;
+}
+
+/* 奥へ縮む。ページが小さくなって横へ寄り、空いたところにメニューが見える */
+.scale [data-part='page'] {
+  overflow: hidden;
+}
+.scale[data-open] [data-part='page'] {
+  translate: 66%;
+  scale: 0.78;
+  border-radius: 1.5em;
+  box-shadow: 0 1em 3em #000a;
+}
+.scale [data-part='panel'] {
+  display: grid;
+  align-content: center;
+}
+
+/* 扉のように開く。ページが左端を軸に、奥へ回る */
+.door {
+  perspective: 50em;
+}
+/* 回転の軸は左端 */
+.door [data-part='page'] {
+  transform-origin: 0 50%;
+}
+.door[data-open] [data-part='page'] {
+  transform: translateX(var(--w)) rotateY(-38deg) scale(0.86);
+  box-shadow: 0 1em 3em #000a;
+}
+.door [data-part='panel'] {
+  display: grid;
+  align-content: center;
+}
+
+/* 幅いっぱいに横から */
+.full [data-part='panel'] {
+  inset: 0;
+  translate: 100%;
+}
+.full[data-open] [data-part='panel'] {
+  translate: 0;
+}
+.full [data-part='list'] a {
+  min-height: 3.2em;
+  font-size: 1.15em;
+  border-bottom: 0.055em solid #efe6d6;
+}
+
+/* 弾んで出る。行きすぎてから戻るので、左に余白を足して隙間を見せない */
+.bounce {
+  --dur: 0.55s;
+  --ease: cubic-bezier(0.3, 1.55, 0.5, 1);
+}
+.bounce [data-part='panel'] {
+  inset: 0 auto 0 -20%;
+  width: calc(var(--w) + 20%);
+  padding-left: 20%;
+  translate: -100%;
+  border-radius: 0 1.5em 1.5em 0;
+  box-shadow: 0.5em 0 1.5em #0003;
+}
+.bounce[data-open] [data-part='panel'] {
+  translate: 0;
+}
+.bounce [data-part='list'] li {
+  translate: -1.5em;
+  opacity: 0;
+  transition:
+    translate 0.5s var(--ease),
+    opacity 0.3s;
+}
+.bounce[data-open] [data-part='list'] li {
+  translate: 0;
+  opacity: 1;
+  transition-delay: calc(0.08s + var(--i) * 0.04s);
+}
+
+/* 浮かせたカード。画面の端から少し離し、角を丸める */
+.float [data-part='panel'] {
+  inset: 0.6em auto 0.6em 0.6em;
+  width: var(--w);
+  translate: -110%;
+  border-radius: 1.4em;
+  box-shadow: 0 0.8em 2.4em #0005;
+}
+.float[data-open] [data-part='panel'] {
+  translate: 0;
+}
+.float [data-part='list'] a {
+  margin: 0 0.5em;
+  padding: 0 0.9em;
+  border-radius: 1.4em;
+}
+.float [data-part='list'] li:first-child a {
+  background: #fde7c3;
+}
+.float [data-part='scrim'] {
+  background: #1a0f0766;
+}
