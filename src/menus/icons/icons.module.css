@@ -1,0 +1,460 @@
+/*
+ * アイコンの動き。線は i 要素で、土台（demo/Burger.module.css）が3本を中央に重ね、
+ * 1本目を上へ、3本目を下へ --g だけずらしている。ここでは開いたとき（aria-expanded='true'）の形を足す。
+ * 「× になる」の基本形を使い回すものは、下の「基本の ×」にクラスを並べる
+ */
+
+/* ---- 基本の × ---- */
+.squeeze[aria-expanded='true'] i:nth-child(1),
+.spin[aria-expanded='true'] i:nth-child(1),
+.tilt[aria-expanded='true'] i:nth-child(1),
+.vortex[aria-expanded='true'] i:nth-child(1),
+.elastic[aria-expanded='true'] i:nth-child(1),
+.collapse[aria-expanded='true'] i:nth-child(1),
+.flipX[aria-expanded='true'] i:nth-child(1),
+.flipY[aria-expanded='true'] i:nth-child(1),
+.slider[aria-expanded='true'] i:nth-child(1),
+.turn[aria-expanded='true'] i:nth-child(1),
+.stagger[aria-expanded='true'] i:nth-child(1),
+.circle[aria-expanded='true'] i:nth-child(1),
+.label[aria-expanded='true'] i:nth-child(1),
+.real[aria-expanded='true'] i:nth-child(1) {
+  translate: 0;
+  rotate: 45deg;
+}
+.squeeze[aria-expanded='true'] i:nth-child(3),
+.spin[aria-expanded='true'] i:nth-child(3),
+.tilt[aria-expanded='true'] i:nth-child(3),
+.vortex[aria-expanded='true'] i:nth-child(3),
+.elastic[aria-expanded='true'] i:nth-child(3),
+.collapse[aria-expanded='true'] i:nth-child(3),
+.flipX[aria-expanded='true'] i:nth-child(3),
+.flipY[aria-expanded='true'] i:nth-child(3),
+.slider[aria-expanded='true'] i:nth-child(3),
+.turn[aria-expanded='true'] i:nth-child(3),
+.stagger[aria-expanded='true'] i:nth-child(3),
+.circle[aria-expanded='true'] i:nth-child(3),
+.label[aria-expanded='true'] i:nth-child(3),
+.real[aria-expanded='true'] i:nth-child(3) {
+  translate: 0;
+  rotate: -45deg;
+}
+.squeeze[aria-expanded='true'] i:nth-child(2),
+.spin[aria-expanded='true'] i:nth-child(2),
+.tilt[aria-expanded='true'] i:nth-child(2),
+.vortex[aria-expanded='true'] i:nth-child(2),
+.elastic[aria-expanded='true'] i:nth-child(2),
+.collapse[aria-expanded='true'] i:nth-child(2),
+.flipX[aria-expanded='true'] i:nth-child(2),
+.flipY[aria-expanded='true'] i:nth-child(2),
+.stagger[aria-expanded='true'] i:nth-child(2),
+.circle[aria-expanded='true'] i:nth-child(2),
+.label[aria-expanded='true'] i:nth-child(2) {
+  opacity: 0;
+}
+
+/* 全体を回すものは、線の入れ物にも動きを付ける */
+.spin [data-bars],
+.tilt [data-bars],
+.vortex [data-bars],
+.collapse [data-bars],
+.flipX [data-bars],
+.flipY [data-bars],
+.arrowTurn [data-bars],
+.rotate [data-bars],
+.plus [data-bars],
+.grid [data-bars] {
+  transition:
+    rotate var(--speed),
+    translate var(--speed),
+    transform var(--speed);
+}
+
+/* 寄せてから回す。閉じるときは逆に、回してから離す */
+.squeeze i {
+  transition:
+    translate 0.14s 0.14s,
+    rotate 0.14s,
+    opacity 0s 0.14s;
+}
+.squeeze[aria-expanded='true'] i {
+  transition:
+    translate 0.14s,
+    rotate 0.14s 0.14s,
+    opacity 0s 0.14s;
+}
+
+/* 全体が半回転する */
+.spin {
+  --speed: 0.4s;
+}
+.spin[aria-expanded='true'] [data-bars] {
+  rotate: 180deg;
+}
+
+/* 全体が 90° 回る */
+.tilt {
+  --speed: 0.4s;
+}
+.tilt[aria-expanded='true'] [data-bars] {
+  rotate: 90deg;
+}
+
+/* ぐるぐる回る。最初は速く、だんだん遅く */
+.vortex {
+  --speed: 0.7s;
+}
+.vortex [data-bars],
+.vortex i {
+  transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+.vortex[aria-expanded='true'] [data-bars] {
+  rotate: 720deg;
+}
+
+/* 弾む。行きすぎてから戻る */
+.elastic {
+  --speed: 0.45s;
+}
+.elastic i {
+  transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* 落ちてから ×。3本が下に集まり、そのあと全体が中央へ戻りながら回る */
+.collapse i {
+  transition:
+    translate 0.13s 0.2s,
+    rotate 0.2s,
+    opacity 0s 0.2s;
+}
+.collapse [data-bars] {
+  transition: translate 0.2s;
+}
+.collapse[aria-expanded='true'] i {
+  transition:
+    translate 0.13s,
+    rotate 0.2s 0.13s,
+    opacity 0s 0.13s;
+}
+.collapse[aria-expanded='true'] i:nth-child(1),
+.collapse[aria-expanded='true'] i:nth-child(2),
+.collapse[aria-expanded='true'] i:nth-child(3) {
+  translate: 0 var(--g);
+}
+.collapse[aria-expanded='true'] [data-bars] {
+  translate: 0 calc(var(--g) * -1);
+  transition: translate 0.2s 0.13s;
+}
+
+/* 裏返る。横軸・縦軸 */
+.flipX,
+.flipY {
+  --speed: 0.45s;
+  perspective: 6em;
+}
+.flipX[aria-expanded='true'] [data-bars] {
+  transform: rotateY(180deg);
+}
+.flipY[aria-expanded='true'] [data-bars] {
+  transform: rotateX(180deg);
+}
+
+/* 1本になる */
+.minus[aria-expanded='true'] i:nth-child(1),
+.minus[aria-expanded='true'] i:nth-child(3) {
+  translate: 0;
+}
+
+/* 真ん中が横へ抜ける */
+.slider [data-bars] {
+  overflow: visible;
+}
+.slider[aria-expanded='true'] i:nth-child(2) {
+  translate: 1.6em 0;
+  opacity: 0;
+}
+
+/* 真ん中が中央へ縮む */
+.turn[aria-expanded='true'] i:nth-child(2) {
+  scale: 0 1;
+}
+
+/* 入れ替わる。3本が横へ抜け、× の2本が斜めから飛び込む（線は5本） */
+.swap {
+  --speed: 0.3s;
+}
+.swap i:nth-child(1) {
+  transition-delay: 0.1s;
+}
+.swap i:nth-child(2) {
+  transition-delay: 0.05s;
+}
+.swap i:nth-child(4) {
+  translate: -1.6em -1.6em;
+  rotate: 45deg;
+  opacity: 0;
+}
+.swap i:nth-child(5) {
+  translate: 1.6em -1.6em;
+  rotate: -45deg;
+  opacity: 0;
+}
+.swap[aria-expanded='true'] i:nth-child(-n + 3) {
+  opacity: 0;
+}
+.swap[aria-expanded='true'] i:nth-child(1) {
+  translate: -1.4em calc(var(--g) * -1);
+  transition-delay: 0s;
+}
+.swap[aria-expanded='true'] i:nth-child(2) {
+  translate: -1.4em 0;
+}
+.swap[aria-expanded='true'] i:nth-child(3) {
+  translate: -1.4em var(--g);
+  transition-delay: 0.1s;
+}
+.swap[aria-expanded='true'] i:nth-child(4),
+.swap[aria-expanded='true'] i:nth-child(5) {
+  translate: 0;
+  opacity: 1;
+  transition-delay: 0.18s;
+}
+
+/* 矢印になる。上下の線を左端を軸に短くして傾け、矢じりにする */
+.arrow i:nth-child(1),
+.arrow i:nth-child(3),
+.arrowTurn i:nth-child(1),
+.arrowTurn i:nth-child(3) {
+  transform-origin: calc(var(--t) / 2) 50%;
+}
+.arrow[aria-expanded='true'] i:nth-child(1),
+.arrowTurn[aria-expanded='true'] i:nth-child(1) {
+  translate: 0;
+  rotate: -42deg;
+  scale: 0.6 1;
+}
+.arrow[aria-expanded='true'] i:nth-child(3),
+.arrowTurn[aria-expanded='true'] i:nth-child(3) {
+  translate: 0;
+  rotate: 42deg;
+  scale: 0.6 1;
+}
+/* 回って矢印。全体を半回転させるので、右向きになる */
+.arrowTurn {
+  --speed: 0.4s;
+}
+.arrowTurn[aria-expanded='true'] [data-bars] {
+  rotate: 180deg;
+}
+
+/* 山形になる。上下の線が短くなって上で合わさり、真ん中は消える */
+.chevron[aria-expanded='true'] i:nth-child(1) {
+  translate: -0.3em 0;
+  rotate: -40deg;
+  scale: 0.55 1;
+}
+.chevron[aria-expanded='true'] i:nth-child(3) {
+  translate: 0.3em 0;
+  rotate: 40deg;
+  scale: 0.55 1;
+}
+.chevron[aria-expanded='true'] i:nth-child(2) {
+  opacity: 0;
+}
+
+/* 縦になる。形は変えず、向きだけで開いていることを示す */
+.rotate[aria-expanded='true'] [data-bars] {
+  rotate: 90deg;
+}
+
+/* 2本線 */
+.two i:nth-child(1) {
+  translate: 0 calc(var(--g) * -0.6);
+}
+.two i:nth-child(2) {
+  translate: 0 calc(var(--g) * 0.6);
+}
+.two[aria-expanded='true'] i:nth-child(1) {
+  translate: 0;
+  rotate: 45deg;
+}
+.two[aria-expanded='true'] i:nth-child(2) {
+  translate: 0;
+  rotate: -45deg;
+}
+
+/* 長さ違い。右端をそろえて、下ほど短くする */
+.stagger i {
+  transform-origin: 100% 50%;
+}
+.stagger i:nth-child(2) {
+  scale: 0.72 1;
+}
+.stagger i:nth-child(3) {
+  scale: 0.44 1;
+}
+.stagger:hover i {
+  scale: 1;
+}
+.stagger[aria-expanded='true'] i {
+  scale: 1;
+  transform-origin: 50% 50%;
+}
+
+/* ＋が × に。縦横の2本を、全体ごと 135° 回す */
+.plus {
+  --speed: 0.4s;
+}
+.plus i:nth-child(1) {
+  translate: 0;
+}
+.plus i:nth-child(2) {
+  rotate: 90deg;
+}
+.plus[aria-expanded='true'] [data-bars] {
+  rotate: 135deg;
+}
+
+/* 9つの点が × に。上下左右の4つが消え、四隅と中央が残る */
+.grid [data-bars] {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  place-items: center;
+  width: 1.4em;
+  height: 1.4em;
+}
+.grid i,
+.grid i:nth-child(1),
+.grid i:nth-child(3) {
+  position: static;
+  width: 0.32em;
+  height: 0.32em;
+  border-radius: 50%;
+  translate: 0;
+}
+.grid[aria-expanded='true'] i:nth-child(even) {
+  scale: 0;
+}
+.grid[aria-expanded='true'] [data-bars] {
+  rotate: 90deg;
+}
+
+/* 丸いボタン。丸い地を敷き、開いたら色を変える */
+.circle {
+  color: #fff5e0;
+}
+.circle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: #2b1a0e;
+  transition:
+    background var(--speed),
+    scale var(--speed) cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.circle {
+  --w: 1.25em;
+  --g: 0.4em;
+  isolation: isolate;
+}
+.circle[aria-expanded='true']::before {
+  background: #d9432b;
+  scale: 1.12;
+}
+
+/* 文字つき。線の下に MENU、開いたら CLOSE */
+.label {
+  --w: 1.4em;
+  --g: 0.4em;
+  width: 3.2em;
+  height: 3.2em;
+  align-content: center;
+  gap: 0.3em;
+}
+.word {
+  display: grid;
+  font-size: 0.5em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+.word > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--speed),
+    translate var(--speed),
+    visibility 0s;
+}
+.word > span:nth-child(2),
+[aria-expanded='true'] > .word > span:nth-child(1) {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--speed),
+    translate var(--speed),
+    visibility 0s var(--speed);
+}
+[aria-expanded='true'] > .word > span:nth-child(2) {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--speed),
+    translate var(--speed),
+    visibility 0s;
+}
+
+/* 文字だけ。MENU が上へ抜け、CLOSE が下から入る */
+.text {
+  width: auto;
+  padding: 0 0.6em;
+  border: 0.09em solid;
+  border-radius: 1.4em;
+  overflow: hidden;
+}
+.text .word {
+  font-size: 0.62em;
+}
+.text .word > span:nth-child(2) {
+  translate: 0 1.6em;
+}
+.text[aria-expanded='true'] .word > span:nth-child(1) {
+  translate: 0 -1.6em;
+}
+.text[aria-expanded='true'] .word > span:nth-child(2) {
+  translate: 0;
+}
+
+/* 本物のハンバーガー。上のバンズ・パティ・下のバンズ。開くとバンズが × になり、パティは縮む */
+.real {
+  --t: 0.24em;
+  --g: 0.46em;
+}
+.real i:nth-child(1),
+.real i:nth-child(3) {
+  background: #d98a2b;
+}
+.real i:nth-child(1) {
+  height: calc(var(--t) * 1.7);
+  top: calc(50% - var(--t) * 1.2);
+  border-radius: 1em 1em 0.1em 0.1em;
+  transition:
+    translate var(--speed),
+    rotate var(--speed),
+    height var(--speed),
+    top var(--speed),
+    border-radius var(--speed);
+}
+.real i:nth-child(2) {
+  background: #5a2d12;
+  box-shadow: 0 calc(var(--t) * -0.75) 0 -0.02em #4f9a2e;
+}
+.real[aria-expanded='true'] i:nth-child(1) {
+  height: var(--t);
+  top: calc(50% - var(--t) / 2);
+  border-radius: var(--t);
+}
+.real[aria-expanded='true'] i:nth-child(2) {
+  scale: 0 1;
+}
